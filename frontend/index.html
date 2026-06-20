@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoValue AI - Car Price Estimation & Market Analytics</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-car-tunnel logo-icon"></i>
+                <span class="logo-text">AutoValue <span class="accent-text">AI</span></span>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard-tab" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Market Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="estimator-tab" id="nav-estimator">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>Price Estimator</span>
+                </button>
+                <button class="nav-item" data-tab="explorer-tab" id="nav-explorer">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Dataset Explorer</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="version">v1.2.0</div>
+                <div class="powered-by">Powered by Python, Pandas & Scikit-Learn</div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">Market Dashboard</h1>
+                    <p id="page-subtitle">Real-time analysis and value distribution of the pre-owned automobile industry</p>
+                </div>
+                <div class="header-actions">
+                    <div class="currency-badge">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                        <span>INR (Lakhs)</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- TAB 1: DASHBOARD -->
+            <section id="dashboard-tab" class="tab-content active">
+                <!-- Stats Row -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">Total Cars Analyzed</span>
+                            <span class="stat-value" id="stat-total-cars">0</span>
+                        </div>
+                        <div class="stat-icon-container">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">Avg Resale Price</span>
+                            <span class="stat-value" id="stat-avg-price">₹0.00 Lakh</span>
+                        </div>
+                        <div class="stat-icon-container">
+                            <i class="fa-solid fa-tags"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">Highest Volume Brand</span>
+                            <span class="stat-value" id="stat-top-brand">-</span>
+                        </div>
+                        <div class="stat-icon-container">
+                            <i class="fa-solid fa-ranking-star"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">Average Vehicle Age</span>
+                            <span class="stat-value" id="stat-avg-age">0.0 Years</span>
+                        </div>
+                        <div class="stat-icon-container">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <!-- Chart 1: Brand Price Index -->
+                    <div class="chart-card large">
+                        <div class="chart-header">
+                            <h3>Brand Resale Value Index</h3>
+                            <p>Comparison of average original price vs current average resale price (Lakhs)</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="brandChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Depreciation Curve -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Value Depreciation Curve</h3>
+                            <p>Average price decay based on manufacturing year</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="depreciationChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3: Mileage Impact -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Mileage vs Resale Price</h3>
+                            <p>Scatter plot mapping vehicle mileage against resale value</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="mileageChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 4: Fuel and Transmission Dist -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Engine Fuel Distribution</h3>
+                            <p>Market share of Petrol, Diesel, CNG and Electric vehicles</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="fuelChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 5: Transmission Mix -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Transmission Systems</h3>
+                            <p>Distribution of Manual vs Automatic vehicles</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="transChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 6: Feature Importances -->
+                    <div class="chart-card large">
+                        <div class="chart-header">
+                            <h3>AI Valuation Factors (Feature Importance)</h3>
+                            <p>Relative weight (%) assigned by the ML model in calculating resale values</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="importanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matplotlib & Seaborn Section -->
+                <div class="section-divider">
+                    <h2><i class="fa-solid fa-square-poll-vertical text-accent"></i> Advanced Data Science Reports</h2>
+                    <p>Static distribution and multivariate correlation plots rendered via backend Python engines (Matplotlib & Seaborn)</p>
+                </div>
+                <div class="static-plots-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Brand Price Distribution Variance (Matplotlib Boxplot)</h3>
+                            <p>Showing the range, interquartile spread, and outliers of resale values per brand</p>
+                        </div>
+                        <div class="plot-image-container">
+                            <img src="plots/brand_boxplot.png" alt="Brand Price Boxplot" class="static-plot-img">
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Specification Correlation Matrix (Seaborn Heatmap)</h3>
+                            <p>Mathematical correlations between year, mileage, engine size, power, and pricing metrics</p>
+                        </div>
+                        <div class="plot-image-container">
+                            <img src="plots/correlation_heatmap.png" alt="Specification Heatmap" class="static-plot-img">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: PRICE ESTIMATOR -->
+            <section id="estimator-tab" class="tab-content">
+                <div class="estimator-layout">
+                    <!-- Input Form -->
+                    <div class="glass-panel form-panel">
+                        <h2 class="section-title"><i class="fa-solid fa-sliders text-accent"></i> Enter Vehicle Specifications</h2>
+                        <form id="estimator-form" class="spec-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="brand-select">Brand / Make</label>
+                                    <select id="brand-select" required>
+                                        <option value="" disabled selected>Select Brand</option>
+                                        <option value="Maruti Suzuki">Maruti Suzuki</option>
+                                        <option value="Hyundai">Hyundai</option>
+                                        <option value="Tata">Tata</option>
+                                        <option value="Mahindra">Mahindra</option>
+                                        <option value="Honda">Honda</option>
+                                        <option value="Toyota">Toyota</option>
+                                        <option value="Ford">Ford</option>
+                                        <option value="Kia">Kia</option>
+                                        <option value="Renault">Renault</option>
+                                        <option value="Skoda">Skoda</option>
+                                        <option value="BMW">BMW</option>
+                                        <option value="Mercedes-Benz">Mercedes-Benz</option>
+                                        <option value="Audi">Audi</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="year-select">Manufacturing Year</label>
+                                    <select id="year-select" required>
+                                        <option value="" disabled selected>Select Year</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                        <option value="2020">2020</option>
+                                        <option value="2019">2019</option>
+                                        <option value="2018">2018</option>
+                                        <option value="2017">2017</option>
+                                        <option value="2016">2016</option>
+                                        <option value="2015">2015</option>
+                                        <option value="2014">2014</option>
+                                        <option value="2013">2013</option>
+                                        <option value="2012">2012</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mileage-input">Current Mileage (km)</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="mileage-input" placeholder="e.g. 45000" min="500" max="300000" required>
+                                        <span class="unit-tag">km</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fuel-select">Fuel Type</label>
+                                    <select id="fuel-select" required>
+                                        <option value="" disabled selected>Select Fuel</option>
+                                        <option value="Petrol">Petrol</option>
+                                        <option value="Diesel">Diesel</option>
+                                        <option value="CNG">CNG</option>
+                                        <option value="Electric">Electric</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="trans-select">Transmission Type</label>
+                                    <select id="trans-select" required>
+                                        <option value="" disabled selected>Select Transmission</option>
+                                        <option value="Manual">Manual</option>
+                                        <option value="Automatic">Automatic</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="owner-select">Owner History</label>
+                                    <select id="owner-select" required>
+                                        <option value="" disabled selected>Select Owner Class</option>
+                                        <option value="First">First Owner</option>
+                                        <option value="Second">Second Owner</option>
+                                        <option value="Third">Third Owner</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="engine-input">Engine Displacement</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="engine-input" placeholder="e.g. 1197" min="600" max="5000" required>
+                                        <span class="unit-tag">CC</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="power-input">Maximum Power</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="power-input" placeholder="e.g. 83" min="30" max="600" required>
+                                        <span class="unit-tag">bhp</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="seats-select">Seating Capacity</label>
+                                <select id="seats-select" required>
+                                    <option value="5" selected>5 Seats</option>
+                                    <option value="7">7 Seats</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="submit-btn" id="estimate-btn">
+                                <span>Calculate Resale Value</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Result Panel -->
+                    <div class="glass-panel result-panel" id="result-container">
+                        <div class="result-placeholder" id="result-placeholder">
+                            <i class="fa-solid fa-robot result-placeholder-icon"></i>
+                            <h3>Awaiting Specifications</h3>
+                            <p>Fill out the form and submit to run our Machine Learning models. The model uses random forest regression pre-trained on historic pricing indices.</p>
+                        </div>
+
+                        <div class="result-loading hidden" id="result-loading">
+                            <div class="spinner"></div>
+                            <h3>Analyzing Market Rates...</h3>
+                            <p>Evaluating depreciation curves, engine specs, mileage parameters and brand value weightages.</p>
+                        </div>
+
+                        <div class="result-display hidden" id="result-display">
+                            <div class="result-header-card">
+                                <span class="badge">AI VALUATION ESTIMATE</span>
+                                <h2 class="estimated-price" id="res-price">₹0.00 Lakh</h2>
+                                <p class="estimated-raw-price" id="res-raw-price">Approx. ₹ 0</p>
+                            </div>
+
+                            <div class="valuation-breakdown">
+                                <h4>Valuation Metrics</h4>
+                                <div class="breakdown-row">
+                                    <span class="breakdown-label">Original Price New</span>
+                                    <span class="breakdown-val" id="res-orig-price">₹0.00 Lakh</span>
+                                </div>
+                                <div class="breakdown-row">
+                                    <span class="breakdown-label">Total Depreciation</span>
+                                    <span class="breakdown-val text-red" id="res-dep-pct">0%</span>
+                                </div>
+                                <div class="breakdown-row">
+                                    <span class="breakdown-label">Power-to-Volume Ratio</span>
+                                    <span class="breakdown-val" id="res-power-ratio">0.0 bhp/L</span>
+                                </div>
+                            </div>
+
+                            <div class="depreciation-bars">
+                                <h4>Depreciation Breakdown</h4>
+                                <div class="bar-group">
+                                    <div class="bar-labels">
+                                        <span>Age Depreciation Factor</span>
+                                        <span id="age-dep-lbl">0%</span>
+                                    </div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill red" id="age-dep-bar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar-labels">
+                                        <span>Mileage Wear Penalty</span>
+                                        <span id="mileage-dep-lbl">0%</span>
+                                    </div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill orange" id="mileage-dep-bar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="result-badge-note">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span>Estimations represent fair resale market value. Actual dealership rates may vary based on vehicle structural health, color, location, and maintenance records.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: DATASET EXPLORER -->
+            <section id="explorer-tab" class="tab-content">
+                <div class="glass-panel explorer-container">
+                    <div class="explorer-toolbar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="db-search" placeholder="Search by Brand, Fuel, or Transmission...">
+                        </div>
+                        <div class="db-info">
+                            Showing <span id="db-count-start">0</span>-<span id="db-count-end">0</span> of <span id="db-count-total">0</span> entries
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="db-table" id="cars-table">
+                            <thead>
+                                <tr>
+                                    <th>Brand</th>
+                                    <th>Year</th>
+                                    <th>Mileage (km)</th>
+                                    <th>Fuel Type</th>
+                                    <th>Transmission</th>
+                                    <th>Owner</th>
+                                    <th>Engine (CC)</th>
+                                    <th>Power (bhp)</th>
+                                    <th>Seats</th>
+                                    <th>Original Price</th>
+                                    <th>Resale Price</th>
+                                </tr>
+                            </thead>
+                            <tbody id="db-tbody">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="explorer-pagination">
+                        <button class="pag-btn" id="pag-prev"><i class="fa-solid fa-angle-left"></i> Previous</button>
+                        <span class="pag-info">Page <span id="pag-current">1</span> of <span id="pag-total">1</span></span>
+                        <button class="pag-btn" id="pag-next">Next <i class="fa-solid fa-angle-right"></i></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
