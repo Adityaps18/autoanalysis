@@ -1,0 +1,262 @@
+/* ══════════════════════════════════════════
+   KEYFRAMES
+══════════════════════════════════════════ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+@keyframes pulseBorder {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124,58,237,0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(124,58,237,0); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: var(--glow-purple); }
+  50%       { box-shadow: 0 0 40px rgba(124,58,237,0.6), 0 0 80px rgba(124,58,237,0.25); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes streakFlame {
+  0%   { transform: scale(1) rotate(-3deg); }
+  25%  { transform: scale(1.12) rotate(3deg); }
+  50%  { transform: scale(1.08) rotate(-2deg); }
+  75%  { transform: scale(1.15) rotate(4deg); }
+  100% { transform: scale(1) rotate(-3deg); }
+}
+
+@keyframes coinFlyIn {
+  0%   { transform: translateY(0) scale(1); opacity: 1; }
+  60%  { transform: translateY(-60px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(-100px) scale(0.8); opacity: 0; }
+}
+
+@keyframes xpFlyIn {
+  0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translateY(-80px) scale(1); opacity: 0; }
+}
+
+@keyframes checkPop {
+  0%   { transform: scale(0) rotate(-30deg); }
+  60%  { transform: scale(1.3) rotate(5deg); }
+  80%  { transform: scale(0.9) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes taskComplete {
+  0%   { transform: scaleX(1); }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+
+@keyframes particleBurst {
+  0%   { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes levelUp {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.4); }
+  50%  { transform: scale(0.92); }
+  70%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes levelUpRays {
+  0%   { transform: rotate(0deg) scale(0.8); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: rotate(180deg) scale(1.4); opacity: 0; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50%       { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes pomodoroRing {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -283; }
+}
+
+@keyframes xpBarFill {
+  from { width: 0%; }
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-12px); }
+}
+
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+@keyframes notifSlide {
+  from { transform: translateX(120%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes notifOut {
+  from { transform: translateX(0);    opacity: 1; }
+  to   { transform: translateX(120%); opacity: 0; }
+}
+
+@keyframes progressStripe {
+  from { background-position: 0 0; }
+  to   { background-position: 40px 0; }
+}
+
+@keyframes currentTimePulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px rgba(236,72,153,0.8); }
+  50%       { opacity: 0.7; box-shadow: 0 0 12px rgba(236,72,153,0.4); }
+}
+
+@keyframes avatarIdle {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes hueShift {
+  0%   { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -20px) scale(1.05); }
+  66%       { transform: translate(-20px, 15px) scale(0.97); }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(-25px, 30px) scale(1.06); }
+  70%       { transform: translate(20px, -10px) scale(0.95); }
+}
+
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(15px, -25px) scale(1.04); }
+}
+
+@keyframes authBgMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30%            { transform: translateY(-6px); opacity: 1; }
+}
+
+@keyframes coinBounce {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-4px) rotate(10deg); }
+}
+
+@keyframes starSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes tabSlideIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes popIn {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ══════════════════════════════════════════
+   ANIMATION UTILITY CLASSES
+══════════════════════════════════════════ */
+.anim-fade-in       { animation: fadeIn var(--t-normal) var(--ease-out) both; }
+.anim-fade-in-up    { animation: fadeInUp var(--t-slow) var(--ease-spring) both; }
+.anim-fade-in-scale { animation: fadeInScale var(--t-normal) var(--ease-spring) both; }
+.anim-slide-left    { animation: slideInLeft var(--t-normal) var(--ease-spring) both; }
+.anim-slide-right   { animation: slideInRight var(--t-normal) var(--ease-spring) both; }
+.anim-pop-in        { animation: popIn var(--t-slow) var(--ease-spring) both; }
+
+.anim-glow-pulse    { animation: glow-pulse 2.5s ease-in-out infinite; }
+.anim-breathe       { animation: breathe 3s ease-in-out infinite; }
+.anim-float         { animation: floatUp 2.5s ease-in-out infinite alternate; }
+.anim-bounce        { animation: bounce 1.2s ease-in-out infinite; }
+.anim-spin          { animation: spin 1.2s linear infinite; }
+.anim-flame         { animation: streakFlame 0.8s ease-in-out infinite; }
+.anim-coin          { animation: coinBounce 1.5s ease-in-out infinite; }
+.anim-orb1          { animation: orbFloat1 8s ease-in-out infinite; }
+.anim-orb2          { animation: orbFloat2 10s ease-in-out infinite; }
+.anim-orb3          { animation: orbFloat3 7s ease-in-out infinite; }
+
+.anim-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.07) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Typing indicator dots */
+.typing-dot { display: inline-block; animation: typingDot 1.2s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Stagger delays */
+.delay-1 { animation-delay: 60ms; }
+.delay-2 { animation-delay: 120ms; }
+.delay-3 { animation-delay: 180ms; }
+.delay-4 { animation-delay: 240ms; }
+.delay-5 { animation-delay: 300ms; }
+.delay-6 { animation-delay: 360ms; }
